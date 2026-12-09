@@ -1,6 +1,8 @@
 # SilentNeed
 **A last-stretch access check for wheelchair users in Singapore.** A phone photo and notes become a report a person can review and hand to venue staff. People on the same Wi-Fi can see the report on their routes.
 
+Do note .env file is not being provided.
+
 ## Run it
 - **Windows:** stop the old server and extract the update into the folder containing `silentneed-wifi`. Open that project and run **Start-SilentNeed.cmd**. Use the displayed Phone link on both devices on a trusted private Wi-Fi or hotspot. Allow firewall access only on Private networks.
 - **Source setup:** Node.js 22.13 or newer. Run `npm ci`, then `npm run demo:share`. Optional server keys are listed in `.env.example`. The source ZIP contains neither real credentials nor report data. `npm run dev` is loopback-only and does not enable sharing.
