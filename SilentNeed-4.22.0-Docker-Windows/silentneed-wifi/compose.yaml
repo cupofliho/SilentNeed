@@ -1,0 +1,25 @@
+services:
+  silentneed:
+    build: .
+    init: true
+    environment:
+      SILENTNEED_LAN: "1"
+      SILENTNEED_HOSTED_DEMO: "0"
+    ports:
+      - "3000:3000"
+    volumes:
+      - type: bind
+        source: ./.silentneed-data
+        target: /app/.silentneed-data
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/community').then(async r=>{if(!r.ok||!(await r.json()).enabled)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
